@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Links</title>
+
+  <!-- Font (optional). Delete these 2 lines if you don’t want it. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Delius&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --card:#111824;
+      --card2:#0f1620;
+      --text:#eaf0ff;
+      --muted:#aeb8d4;
+      --accent:#7aa2ff;
+      --danger:#ff6b6b;
+      --ok:#54d38a;
+      --border:rgba(255,255,255,.10);
+      --shadow: 0 12px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: "Delius", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 700px at 20% 0%, #152242 0%, var(--bg) 45%, #06080c 100%);
+      color:var(--text);
+      line-height:1.25;
+    }
+
+    .wrap{
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 14px 40px;
+    }
+
+    header{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      justify-content:space-between;
+      margin-bottom: 14px;
+    }
+
+    h1{
+      font-size: 28px;
+      margin: 0;
+      letter-spacing: .2px;
+    }
+    .subtitle{
+      color: var(--muted);
+      margin-top: 6px;
+      font-size: 14px;
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .row{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .field{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    input[type="text"], textarea{
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,.22);
+      color: var(--text);
+      padding: 12px 12px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    textarea{
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    input[type="text"]::placeholder, textarea::placeholder{
+      color: rgba(234,240,255,.55);
+    }
+
+    .btn{
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 16px;
+      cursor: pointer;
+      user-select:none;
+      transition: transform .05s ease, background .15s ease, border-color .15s ease;
+    }
+    .btn:active{ transform: translateY(1px); }
+    .btn.primary{
+      border-color: rgba(122,162,255,.45);
+      background: rgba(122,162,255,.18);
+    }
+    .btn.danger{
+      border-color: rgba(255,107,107,.45);
+      background: rgba(255,107,107,.14);
+    }
+    .btn.ghost{
+      background: transparent;
+    }
+
+    .pill{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      border:1px solid var(--border);
+      background: rgba(0,0,0,.20);
+      padding: 10px 12px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .top-controls{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .searchRow{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:10px;
+    }
+
+    .stats{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .listCard{
+      padding: 0;
+      overflow:hidden;
+    }
+
+    .listHeader{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(0,0,0,.18);
+    }
+
+    .list{
+      list-style:none;
+      margin:0;
+      padding:0;
+    }
+
+    .item{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(0,0,0,.12);
+    }
+    .item:nth-child(2n){
+      background: rgba(0,0,0,.18);
+    }
+
+    .itemTop{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+
+    .titleLine{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      min-width: 240px;
+    }
+
+    a.link{
+      color: var(--text);
+      text-decoration: none;
+      word-break: break-word;
+      font-size: 16px;
+    }
+    a.link:hover{ text-decoration: underline; }
+
+    .meta{
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .actions{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .note{
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .toast{
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,.72);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 14px;
+      max-width: calc(100% - 22px);
+      box-shadow: var(--shadow);
+      display:none;
+      z-index: 99;
+      font-size: 14px;
+    }
+
+    .kbd{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      border-radius: 10px;
+      padding: 2px 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (min-width: 820px){
+      .grid{
+        grid-template-columns: 1.15fr .85fr;
+        align-items:start;
+      }
+      .top-controls{
+        grid-template-columns: 1fr;
+      }
+      .searchRow{
+        grid-template-columns: 1fr auto;
+      }
+      .item{
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>My Links</h1>
+        <div class="subtitle">
+          Paste links → click Add → saved in your browser. Works great on GitHub Pages.
+        </div>
+      </div>
+      <div class="stats">
+        <div class="pill"><span>Links:</span> <strong id="count">0</strong></div>
+        <div class="pill"><span>Tip:</span> <span class="kbd">Ctrl</span> + <span class="kbd">Enter</span> adds</div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- Add links -->
+      <section class="card">
+        <div class="row" style="justify-content:space-between;">
+          <strong style="font-size:16px;">Add Links</strong>
+          <div class="row">
+            <button class="btn ghost" id="exportBtn" title="Export your links as JSON">Export</button>
+            <button class="btn ghost" id="importBtn" title="Import JSON exported from this page">Import</button>
+          </div>
+        </div>
+
+        <div style="height:10px;"></div>
+
+        <label class="meta" for="titleInput">Optional title</label>
+        <input id="titleInput" type="text" placeholder="e.g., Lesson plan resources" />
+
+        <div style="height:10px;"></div>
+
+        <label class="meta" for="urlInput">Single link</label>
+        <div class="field">
+          <input id="urlInput" type="text" placeholder="https://example.com" />
+          <button class="btn primary" id="addOneBtn">Add</button>
+        </div>
+
+        <div style="height:12px;"></div>
+
+        <label class="meta" for="bulkInput">Bulk add (one link per line)</label>
+        <textarea id="bulkInput" placeholder="https://site1.com
+https://site2.com
+www.site3.com"></textarea>
+
+        <div style="height:10px;"></div>
+
+        <div class="row" style="justify-content:space-between;">
+          <button class="btn primary" id="addBulkBtn">Add All</button>
+          <div class="note">Auto-fixes missing <code>https://</code> for you.</div>
+        </div>
+      </section>
+
+      <!-- Search / sort / utilities -->
+      <section class="card top-controls">
+        <strong style="font-size:16px;">Manage</strong>
+
+        <div class="searchRow">
+          <input id="searchInput" type="text" placeholder="Search (title, domain, URL)..." />
+          <button class="btn" id="clearSearchBtn">Clear</button>
+        </div>
+
+        <div class="row">
+          <span class="meta">Sort:</span>
+          <button class="btn" id="sortNewestBtn">Newest</button>
+          <button class="btn" id="sortOldestBtn">Oldest</button>
+          <button class="btn" id="sortAZBtn">A → Z</button>
+        </div>
+
+        <div class="row">
+          <button class="btn danger" id="clearAllBtn">Clear All</button>
+          <span class="note">Only affects this browser (localStorage).</span>
+        </div>
+      </section>
+    </div>
+
+    <div style="height:14px;"></div>
+
+    <!-- List -->
+    <section class="card listCard">
+      <div class="listHeader">
+        <strong style="font-size:16px;">Links</strong>
+        <span class="meta" id="filteredMeta"></span>
+      </div>
+      <ul class="list" id="list"></ul>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ----------------------------
+    // Storage
+    // ----------------------------
+    const STORAGE_KEY = "my_links_v1";
+    const state = {
+      links: [],
+      search: "",
+      sort: "newest" // newest | oldest | az
+    };
+
+    const el = (id) => document.getElementById(id);
+
+    const countEl = el("count");
+    const listEl = el("list");
+    const filteredMetaEl = el("filteredMeta");
+
+    const titleInput = el("titleInput");
+    const urlInput = el("urlInput");
+    const bulkInput = el("bulkInput");
+    const searchInput = el("searchInput");
+
+    const toastEl = el("toast");
+    let toastTimer = null;
+
+    function showToast(msg){
+      toastEl.textContent = msg;
+      toastEl.style.display = "block";
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.style.display = "none", 1600);
+    }
+
+    function load(){
+      try{
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if(raw){
+          const parsed = JSON.parse(raw);
+          if(Array.isArray(parsed)) state.links = parsed;
+        }
+      }catch(e){
+        console.warn("Failed to load:", e);
+      }
+    }
+
+    function save(){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.links));
+    }
+
+    // ----------------------------
+    // Utilities
+    // ----------------------------
+    function normalizeUrl(input){
+      let s = (input || "").trim();
+      if(!s) return null;
+
+      // If user pasted "example.com" or "www.example.com"
+      if(!/^https?:\/\//i.test(s)){
+        s = "https://" + s;
+      }
+
+      // Basic URL validation
+      try{
+        const u = new URL(s);
+        return u.href;
+      }catch{
+        return null;
+      }
+    }
+
+    function domainFromUrl(url){
+      try{
+        return new URL(url).hostname.replace(/^www\./, "");
+      }catch{
+        return "";
+      }
+    }
+
+    function makeId(){
+      return Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+    }
+
+    function formatDate(ts){
+      try{
+        const d = new Date(ts);
+        return d.toLocaleString(undefined, { year:"numeric", month:"short", day:"2-digit", hour:"2-digit", minute:"2-digit" });
+      }catch{
+        return "";
+      }
+    }
+
+    function matchesSearch(link, q){
+      if(!q) return true;
+      const hay = [
+        link.title || "",
+        link.url || "",
+        domainFromUrl(link.url || "")
+      ].join(" ").toLowerCase();
+      return hay.includes(q.toLowerCase());
+    }
+
+    function getSortedLinks(links){
+      const arr = [...links];
+      if(state.sort === "newest"){
+        arr.sort((a,b) => (b.createdAt||0) - (a.createdAt||0));
+      } else if(state.sort === "oldest"){
+        arr.sort((a,b) => (a.createdAt||0) - (b.createdAt||0));
+      } else if(state.sort === "az"){
+        arr.sort((a,b) => (a.title||a.url||"").localeCompare(b.title||b.url||"", undefined, { sensitivity:"base" }));
+      }
+      return arr;
+    }
+
+    // ----------------------------
+    // CRUD
+    // ----------------------------
+    function addLink(title, url){
+      const fixed = normalizeUrl(url);
+      if(!fixed) return { ok:false, error:"Invalid link." };
+
+      const item = {
+        id: makeId(),
+        title: (title || "").trim(),
+        url: fixed,
+        createdAt: Date.now()
+      };
+      state.links.push(item);
+      save();
+      return { ok:true, item };
+    }
+
+    function removeLink(id){
+      state.links = state.links.filter(x => x.id !== id);
+      save();
+    }
+
+    function editLink(id){
+      const item = state.links.find(x => x.id === id);
+      if(!item) return;
+
+      const newTitle = prompt("Edit title (blank is ok):", item.title || "") ?? null;
+      if(newTitle === null) return;
+
+      const newUrl = prompt("Edit URL:", item.url || "") ?? null;
+      if(newUrl === null) return;
+
+      const fixed = normalizeUrl(newUrl);
+      if(!fixed){
+        showToast("Invalid URL. Not saved.");
+        return;
+      }
+
+      item.title = newTitle.trim();
+      item.url = fixed;
+      save();
+      render();
+      showToast("Updated.");
+    }
+
+    // ----------------------------
+    // Render
+    // ----------------------------
+    function render(){
+      const q = state.search.trim();
+      const filtered = state.links.filter(x => matchesSearch(x, q));
+      const sorted = getSortedLinks(filtered);
+
+      countEl.textContent = String(state.links.length);
+
+      if(q){
+        filteredMetaEl.textContent = `Showing ${sorted.length} of ${state.links.length}`;
+      } else {
+        filteredMetaEl.textContent = state.links.length ? "" : "No links yet.";
+      }
+
+      listEl.innerHTML = "";
+
+      if(sorted.length === 0){
+        const li = document.createElement("li");
+        li.className = "item";
+        li.innerHTML = `
+          <div class="meta">Nothing to show. Paste a link above and click <strong>Add</strong>.</div>
+        `;
+        listEl.appendChild(li);
+        return;
+      }
+
+      for(const link of sorted){
+        const li = document.createElement("li");
+        li.className = "item";
+
+        const domain = domainFromUrl(link.url);
+        const title = link.title?.trim() ? link.title.trim() : link.url;
+
+        li.innerHTML = `
+          <div class="itemTop">
+            <div class="titleLine">
+              <a class="link" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(title)}</a>
+              <div class="meta">${escapeHtml(domain)} • Added ${escapeHtml(formatDate(link.createdAt))}</div>
+            </div>
+            <div class="actions">
+              <button class="btn" data-action="copy" data-id="${escapeHtml(link.id)}">Copy</button>
+              <button class="btn" data-action="edit" data-id="${escapeHtml(link.id)}">Edit</button>
+              <button class="btn danger" data-action="delete" data-id="${escapeHtml(link.id)}">Delete</button>
+            </div>
+          </div>
+        `;
+        listEl.appendChild(li);
+      }
+    }
+
+    function escapeHtml(str){
+      return String(str ?? "")
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    // ----------------------------
+    // Events
+    // ----------------------------
+    el("addOneBtn").addEventListener("click", () => {
+      const title = titleInput.value;
+      const url = urlInput.value;
+
+      const res = addLink(title, url);
+      if(!res.ok){
+        showToast(res.error || "Could not add link.");
+        return;
+      }
+
+      urlInput.value = "";
+      titleInput.value = "";
+      render();
+      showToast("Added.");
+      urlInput.focus();
+    });
+
+    el("addBulkBtn").addEventListener("click", () => {
+      const title = titleInput.value.trim();
+      const lines = bulkInput.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+
+      if(lines.length === 0){
+        showToast("Paste at least one link.");
+        return;
+      }
+
+      let added = 0;
+      let bad = 0;
+
+      for(const line of lines){
+        const res = addLink(title, line);
+        if(res.ok) added++;
+        else bad++;
+      }
+
+      bulkInput.value = "";
+      if(title) titleInput.value = "";
+      render();
+      showToast(`Added ${added}.${bad ? " Skipped " + bad + "." : ""}`);
+    });
+
+    // Ctrl+Enter to add single if URL input has focus, otherwise bulk add
+    document.addEventListener("keydown", (e) => {
+      if(!(e.ctrlKey || e.metaKey) || e.key !== "Enter") return;
+      if(document.activeElement === urlInput){
+        el("addOneBtn").click();
+      } else {
+        el("addBulkBtn").click();
+      }
+    });
+
+    searchInput.addEventListener("input", () => {
+      state.search = searchInput.value;
+      render();
+    });
+
+    el("clearSearchBtn").addEventListener("click", () => {
+      searchInput.value = "";
+      state.search = "";
+      render();
+      searchInput.focus();
+    });
+
+    el("sortNewestBtn").addEventListener("click", () => { state.sort = "newest"; render(); showToast("Sorted: newest"); });
+    el("sortOldestBtn").addEventListener("click", () => { state.sort = "oldest"; render(); showToast("Sorted: oldest"); });
+    el("sortAZBtn").addEventListener("click", () => { state.sort = "az"; render(); showToast("Sorted: A → Z"); });
+
+    el("clearAllBtn").addEventListener("click", () => {
+      if(!state.links.length) return showToast("Already empty.");
+      const ok = confirm("Clear ALL links in this browser?");
+      if(!ok) return;
+      state.links = [];
+      save();
+      render();
+      showToast("Cleared.");
+    });
+
+    // List button actions (copy/edit/delete)
+    listEl.addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if(!btn) return;
+
+      const action = btn.getAttribute("data-action");
+      const id = btn.getAttribute("data-id");
+      const item = state.links.find(x => x.id === id);
+      if(!item) return;
+
+      if(action === "delete"){
+        const ok = confirm("Delete this link?");
+        if(!ok) return;
+        removeLink(id);
+        render();
+        showToast("Deleted.");
+      }
+
+      if(action === "edit"){
+        editLink(id);
+      }
+
+      if(action === "copy"){
+        try{
+          await navigator.clipboard.writeText(item.url);
+          showToast("Copied URL.");
+        }catch{
+          // Fallback: prompt
+          prompt("Copy this URL:", item.url);
+        }
+      }
+    });
+
+    // Export/Import
+    el("exportBtn").addEventListener("click", async () => {
+      const data = JSON.stringify(state.links, null, 2);
+      try{
+        await navigator.clipboard.writeText(data);
+        showToast("Export JSON copied.");
+      }catch{
+        prompt("Copy your export JSON:", data);
+      }
+    });
+
+    el("importBtn").addEventListener("click", () => {
+      const raw = prompt("Paste export JSON here:");
+      if(!raw) return;
+      try{
+        const parsed = JSON.parse(raw);
+        if(!Array.isArray(parsed)) throw new Error("Not an array");
+        // Light validation
+        const cleaned = parsed
+          .filter(x => x && typeof x === "object")
+          .map(x => ({
+            id: typeof x.id === "string" ? x.id : makeId(),
+            title: typeof x.title === "string" ? x.title : "",
+            url: typeof x.url === "string" ? x.url : "",
+            createdAt: typeof x.createdAt === "number" ? x.createdAt : Date.now()
+          }))
+          .filter(x => normalizeUrl(x.url));
+
+        state.links = cleaned.map(x => ({ ...x, url: normalizeUrl(x.url) }));
+        save();
+        render();
+        showToast(`Imported ${state.links.length}.`);
+      }catch{
+        showToast("Import failed (bad JSON).");
+      }
+    });
+
+    // Init
+    load();
+    render();
+  </script>
+</body>
+</html>
